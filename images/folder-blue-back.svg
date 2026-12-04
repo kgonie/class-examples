@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="330" height="262" viewBox="0 0 330 262">
+  <defs>
+    <linearGradient id="bk-fill" x1="0" y1="20" x2="0" y2="80" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#5AA6FB" stop-opacity="1"/>
+      <stop offset="0.14" stop-color="#53A0FB" stop-opacity="1"/>
+      <stop offset="0.33" stop-color="#4694FB" stop-opacity="1"/>
+      <stop offset="0.6" stop-color="#3D88FC" stop-opacity="1"/>
+      <stop offset="0.87" stop-color="#327BFD" stop-opacity="1"/>
+      <stop offset="1" stop-color="#2A72FB" stop-opacity="1"/>
+    </linearGradient>
+    <clipPath id="bk-clip"><path d="M33,56 C33,36 49,20 69,20 L133,20 C150,20 162,46 192,46 L272,46 C288.6,46 302,59.4 302,76 L302,154 C302,166 296,172 284,172 L51,172 C39,172 33,166 33,154 Z"/></clipPath>
+    <filter id="bk-glow" x="-10%" y="-10%" width="120%" height="120%">
+      <feGaussianBlur stdDeviation="2.6"/>
+    </filter>
+  </defs>
+  <path d="M33,56 C33,36 49,20 69,20 L133,20 C150,20 162,46 192,46 L272,46 C288.6,46 302,59.4 302,76 L302,154 C302,166 296,172 284,172 L51,172 C39,172 33,166 33,154 Z" fill="url(#bk-fill)" fill-opacity="0.992"/>
+  <g clip-path="url(#bk-clip)">
+    <path d="M33,56 C33,36 49,20 69,20 L133,20 C150,20 162,46 192,46 L272,46 C288.6,46 302,59.4 302,76 L302,154 C302,166 296,172 284,172 L51,172 C39,172 33,166 33,154 Z" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-opacity="0.28" filter="url(#bk-glow)"/>
+    <path d="M33,56 C33,36 49,20 69,20 L133,20 C150,20 162,46 192,46 L272,46 C288.6,46 302,59.4 302,76 L302,154 C302,166 296,172 284,172 L51,172 C39,172 33,166 33,154 Z" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.35"/>
+  </g>
+</svg>

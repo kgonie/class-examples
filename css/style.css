@@ -145,6 +145,7 @@ body {
 .step__thumb {
   position: relative;
   width: min(100%, clamp(5.625rem, 4.108rem + 6.472vw, 11.875rem));
+  aspect-ratio: 190 / 171;
 }
 
 .step__thumb img {
@@ -157,6 +158,24 @@ body {
   inset: 0;
   opacity: 0;
   transition: opacity 0.35s ease;
+}
+
+/* SVG 폴더 (STEP 1 테스트)
+   SVG 한 장의 크기는 330 × 262. 뒤판·앞판을 같은 크기로 position: absolute로 겹쳐요.
+   예전 PNG의 폴더 앞판과 너비·바닥 위치가 맞도록 칸 안에서 위치를 잡았어요. */
+.step__folder {
+  position: absolute;
+  left: 1.9%;
+  top: 8.5%;
+  width: 98.8%;
+  aspect-ratio: 330 / 262;
+}
+
+.step__folder img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
 }
 
 /* 마우스를 올렸을 때 + 키보드(Tab)로 선택했을 때 */

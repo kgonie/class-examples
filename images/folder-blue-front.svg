@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="330" height="262" viewBox="0 0 330 262">
+  <defs>
+    <linearGradient id="fr-fill" x1="0" y1="79.5" x2="0" y2="243.5" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#6495FB" stop-opacity="0.992"/>
+      <stop offset="0.45" stop-color="#6596FB" stop-opacity="0.992"/>
+      <stop offset="0.54" stop-color="#6C9BFB" stop-opacity="0.992"/>
+      <stop offset="0.64" stop-color="#7AA4FB" stop-opacity="0.992"/>
+      <stop offset="0.73" stop-color="#93B6FB" stop-opacity="0.96"/>
+      <stop offset="0.83" stop-color="#B1CAFB" stop-opacity="0.82"/>
+      <stop offset="0.88" stop-color="#C0D4FB" stop-opacity="0.73"/>
+      <stop offset="0.95" stop-color="#C5D9FC" stop-opacity="0.625"/>
+      <stop offset="1" stop-color="#BED3F9" stop-opacity="0.615"/>
+    </linearGradient>
+    <clipPath id="fr-clip"><path d="M50,79.5 L283,79.5 C299,79.5 311,90 311,106 C311,150 302,200 296,226 C294,236 288,243.5 277,243.5 L54,243.5 C43,243.5 37,236 35,226 C29,200 20,150 20,106 C20,91 32,79.5 50,79.5 Z"/></clipPath>
+    <filter id="fr-soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="20.7"/>
+    </filter>
+    <filter id="fr-sharp" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="4.45"/>
+    </filter>
+    <filter id="fr-grain-noise" x="0" y="0" width="100%" height="100%" filterUnits="userSpaceOnUse">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="7" result="n"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 2.2 -0.9"/>
+    </filter>
+    <linearGradient id="fr-grain-fade" x1="0" y1="180" x2="0" y2="244" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="1"/>
+    </linearGradient>
+    <mask id="fr-grain-area" maskUnits="userSpaceOnUse" x="0" y="0" width="330" height="262">
+      <rect x="0" y="0" width="330" height="262" fill="url(#fr-grain-fade)"/>
+    </mask>
+    <mask id="fr-grain" maskUnits="userSpaceOnUse" x="0" y="0" width="330" height="262">
+      <rect x="0" y="0" width="330" height="262" fill="#FFFFFF"/>
+      <g mask="url(#fr-grain-area)" opacity="0.09">
+        <rect x="0" y="0" width="330" height="262" filter="url(#fr-grain-noise)"/>
+      </g>
+    </mask>
+    <filter id="fr-halo" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="4"/>
+    </filter>
+  </defs>
+  <path d="M50,79.5 L283,79.5 C299,79.5 311,90 311,106 C311,150 302,200 296,226 C294,236 288,243.5 277,243.5 L54,243.5 C43,243.5 37,236 35,226 C29,200 20,150 20,106 C20,91 32,79.5 50,79.5 Z" fill="#9AB4D8" fill-opacity="0.07" filter="url(#fr-halo)"/>
+  <g mask="url(#fr-grain)">
+  <path d="M50,79.5 L283,79.5 C299,79.5 311,90 311,106 C311,150 302,200 296,226 C294,236 288,243.5 277,243.5 L54,243.5 C43,243.5 37,236 35,226 C29,200 20,150 20,106 C20,91 32,79.5 50,79.5 Z" fill="url(#fr-fill)"/>
+  <g clip-path="url(#fr-clip)">
+    <path d="M20,40 L20,106 C20,150 29,200 35,226 L41,262 M311,40 L311,106 C311,150 302,200 296,226 L290,262" fill="none" stroke="#FFFFFF" stroke-width="19.2" filter="url(#fr-soft)"/>
+    <path d="M20,40 L20,106 C20,150 29,200 35,226 L41,262 M311,40 L311,106 C311,150 302,200 296,226 L290,262" fill="none" stroke="#FFFFFF" stroke-width="2.2" filter="url(#fr-sharp)"/>
+    <rect x="0" y="79.5" width="330" height="1.5" fill="#FFFFFF" fill-opacity="0.46"/>
+    <rect x="0" y="81" width="330" height="1" fill="#FFFFFF" fill-opacity="0.26"/>
+  </g>
+  </g>
+</svg>
