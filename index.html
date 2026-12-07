@@ -26,11 +26,10 @@
     </div>
 
     <!-- 수업 단계: 모바일·PC 모두 3개, 이미지 크기와 간격은 clamp로 유동 변화
-         마우스를 올리면 기본 이미지 위에 hover 이미지(문서가 위로 올라온 모습)가 서서히 나타남 -->
+         폴더는 SVG 3장(뒤판 → 문서 → 앞판)을 겹친 것. 마우스를 올리면 문서만 위로 올라옴 -->
     <nav class="steps" aria-label="수업 단계">
       <a href="#" class="step">
         <span class="step__thumb">
-          <!-- SVG 폴더: 뒤판 → 문서 → 앞판 순서로 겹침. 마우스를 올리면 문서만 위로 올라옴 -->
           <span class="step__folder">
             <img src="images/folder-blue-back.svg" alt="" width="330" height="262">
             <img src="images/folder-blue-docs.svg" alt="" width="330" height="262" class="step__docs">
@@ -41,15 +40,21 @@
       </a>
       <a href="#" class="step">
         <span class="step__thumb">
-          <img src="images/step-2.png" alt="" width="190" height="171">
-          <img src="images/step-2-hover.png" alt="" width="190" height="171" class="step__thumb-hover">
+          <span class="step__folder">
+            <img src="images/folder-green-back.svg" alt="" width="330" height="262">
+            <img src="images/folder-green-docs.svg" alt="" width="330" height="262" class="step__docs">
+            <img src="images/folder-green-front.svg" alt="" width="330" height="262">
+          </span>
         </span>
         <span class="step__label"><img src="images/dot-green.svg" alt="" class="step__dot">STEP 2</span>
       </a>
       <a href="clamp/" class="step">
         <span class="step__thumb">
-          <img src="images/step-3.png" alt="" width="190" height="171">
-          <img src="images/step-3-hover.png" alt="" width="190" height="171" class="step__thumb-hover">
+          <span class="step__folder">
+            <img src="images/folder-orange-back.svg" alt="" width="330" height="262">
+            <img src="images/folder-orange-docs.svg" alt="" width="330" height="262" class="step__docs">
+            <img src="images/folder-orange-front.svg" alt="" width="330" height="262">
+          </span>
         </span>
         <span class="step__label"><img src="images/dot-orange.svg" alt="" class="step__dot">Clamp와 vW</span>
       </a>

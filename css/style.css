@@ -140,27 +140,14 @@ body {
   gap: clamp(8px, 0.26vw + 7.03px, 12px);          /* 이미지 ~ 글자 8 → 12 */
 }
 
-/* 이미지: 90 × 81px → 190 × 171px
-   기본 이미지 위에 hover 이미지를 겹쳐 두고, 마우스를 올리면 hover 이미지가 서서히 나타나요. */
+/* 폴더 칸: 90 × 81px → 190 × 171px */
 .step__thumb {
   position: relative;
   width: min(100%, clamp(5.625rem, 4.108rem + 6.472vw, 11.875rem));
   aspect-ratio: 190 / 171;
 }
 
-.step__thumb img {
-  width: 100%;
-  height: auto;
-}
-
-.step__thumb-hover {
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-  transition: opacity 0.35s ease;
-}
-
-/* SVG 폴더 (STEP 1)
+/* SVG 폴더 (파랑 · 초록 · 주황)
    SVG 한 장의 크기는 330 × 262. 뒤판 → 문서 → 앞판을 같은 크기로 position: absolute로 겹쳐요.
    예전 PNG의 폴더 앞판과 너비·바닥 위치가 맞도록 칸 안에서 위치를 잡았어요. */
 .step__folder {
@@ -185,11 +172,6 @@ body {
 }
 
 /* 마우스를 올렸을 때 + 키보드(Tab)로 선택했을 때 */
-.step:hover .step__thumb-hover,
-.step:focus-visible .step__thumb-hover {
-  opacity: 1;
-}
-
 .step:hover .step__docs,
 .step:focus-visible .step__docs {
   transform: translateY(-8.4%);
@@ -197,7 +179,6 @@ body {
 
 /* 움직임 줄이기 설정을 켠 사용자에게는 애니메이션 없이 바로 바뀜 */
 @media (prefers-reduced-motion: reduce) {
-  .step__thumb-hover,
   .step__docs { transition: none; }
 }
 
