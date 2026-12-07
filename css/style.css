@@ -160,8 +160,8 @@ body {
   transition: opacity 0.35s ease;
 }
 
-/* SVG 폴더 (STEP 1 테스트)
-   SVG 한 장의 크기는 330 × 262. 뒤판·앞판을 같은 크기로 position: absolute로 겹쳐요.
+/* SVG 폴더 (STEP 1)
+   SVG 한 장의 크기는 330 × 262. 뒤판 → 문서 → 앞판을 같은 크기로 position: absolute로 겹쳐요.
    예전 PNG의 폴더 앞판과 너비·바닥 위치가 맞도록 칸 안에서 위치를 잡았어요. */
 .step__folder {
   position: absolute;
@@ -178,15 +178,27 @@ body {
   height: 100%;
 }
 
+/* 문서 레이어: 마우스를 올리면 위로 슥 올라옴
+   이동 거리 -8.4% = SVG 높이 262 중 22 (화면 190px 폭 기준 약 15px) */
+.step__docs {
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
 /* 마우스를 올렸을 때 + 키보드(Tab)로 선택했을 때 */
 .step:hover .step__thumb-hover,
 .step:focus-visible .step__thumb-hover {
   opacity: 1;
 }
 
+.step:hover .step__docs,
+.step:focus-visible .step__docs {
+  transform: translateY(-8.4%);
+}
+
 /* 움직임 줄이기 설정을 켠 사용자에게는 애니메이션 없이 바로 바뀜 */
 @media (prefers-reduced-motion: reduce) {
-  .step__thumb-hover { transition: none; }
+  .step__thumb-hover,
+  .step__docs { transition: none; }
 }
 
 .step__label {
