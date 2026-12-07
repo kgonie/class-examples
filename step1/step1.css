@@ -3,7 +3,7 @@
 /* =========================================================
    STEP 1 · 작업 전 읽어주세요
    피그마 시안(1920px) 값을 그대로 옮긴 페이지
-   - 그리드: 컨테이너 1200px, 좌우 마진 360px, 거터 24px
+   - 그리드: 컨테이너 800px, 좌우 마진 560px(1920 기준), 거터 24px
    - 폰트 크기는 rem (16px = 1rem) → 브라우저 글자 크기 설정을 따라감
    ========================================================= */
 
@@ -19,9 +19,9 @@
   --doc-line: #eee;         /* 표 선 */
 }
 
-/* ----- 컨테이너: 1200px 가운데 정렬 (1920px 화면에서 좌우 360px) ----- */
+/* ----- 컨테이너: 800px 가운데 정렬 (1920px 화면에서 좌우 560px) ----- */
 .doc {
-  max-width: calc(1200px + 16px * 2);
+  max-width: calc(800px + 16px * 2);
   margin-inline: auto;
   padding: 119px 16px 120px;            /* 좁은 화면에서도 좌우 최소 16px */
   display: flex;
@@ -200,7 +200,8 @@
   display: flex;
   flex-wrap: wrap;
   align-items: flex-start;
-  column-gap: 106px;
+  justify-content: space-between;       /* 800px 안에서 목록은 왼쪽, 이미지는 오른쪽 끝 */
+  column-gap: 40px;
   row-gap: 40px;
 }
 
