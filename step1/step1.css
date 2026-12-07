@@ -1,0 +1,229 @@
+@charset "UTF-8";
+
+/* =========================================================
+   STEP 1 · 작업 전 읽어주세요
+   피그마 시안(1920px) 값을 그대로 옮긴 페이지
+   - 그리드: 컨테이너 1200px, 좌우 마진 360px, 거터 24px
+   - 폰트 크기는 rem (16px = 1rem) → 브라우저 글자 크기 설정을 따라감
+   ========================================================= */
+
+:root {
+  --doc-text-strong: #222;  /* 제목 */
+  --doc-text-body: #444;    /* 설명 */
+  --doc-text: #333;         /* 표, 목록 제목 */
+  --doc-text-sub: #555;     /* 목록 설명, 캡션 */
+  --doc-text-muted: #666;   /* 참고 문구, 팁 */
+  --doc-blue: #3174ca;      /* 번호, TIP */
+  --doc-red: #ca3131;       /* Caution, FINAL */
+  --doc-bg-soft: #f6f7f8;   /* 표 머리, 팁 박스 */
+  --doc-line: #eee;         /* 표 선 */
+}
+
+/* ----- 컨테이너: 1200px 가운데 정렬 (1920px 화면에서 좌우 360px) ----- */
+.doc {
+  max-width: calc(1200px + 16px * 2);
+  margin-inline: auto;
+  padding: 119px 16px 120px;            /* 좁은 화면에서도 좌우 최소 16px */
+  display: flex;
+  flex-direction: column;
+  gap: 68px;                            /* Hero ~ 섹션, 섹션 ~ 섹션 */
+  word-break: keep-all;                 /* 한글은 단어 단위로 줄바꿈 */
+}
+
+/* ----- Hero ----- */
+.doc__hero { display: flex; flex-direction: column; gap: 13px; }
+
+.doc__title {
+  font-size: 3.125rem;                  /* 50px */
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--doc-text-strong);
+}
+
+.doc__lead {
+  font-size: 1.5rem;                    /* 24px */
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--doc-text-body);
+}
+
+/* ----- 섹션 공통 ----- */
+.sec { display: flex; flex-direction: column; gap: 40px; }
+.sec--tight { gap: 27px; }              /* 01, 03: 제목 ~ 표 간격 */
+.sec--tight > .tip { margin-top: -6px; } /* 01: 표 묶음 ~ 팁 21px */
+
+.sec__head { display: flex; flex-direction: column; gap: 8px; }
+
+.sec__title {
+  font-size: 1.875rem;                  /* 30px */
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--doc-text-strong);
+}
+
+.sec__desc {
+  font-size: 1.3125rem;                 /* 21px */
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--doc-text-body);
+}
+
+.sec__flag {
+  font-size: 1.1875rem;                 /* 19px */
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--doc-red);
+}
+
+.sec__final { color: var(--doc-red); }
+
+.sec__body { display: flex; flex-direction: column; gap: 16px; }
+.sec__body--21 { gap: 21px; }
+
+/* 참고 문구 (표 아래, 04 하단) */
+.note {
+  font-size: 1.1875rem;                 /* 19px */
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--doc-text-muted);
+}
+
+/* ----- 표 ----- */
+.table-wrap { overflow-x: auto; }       /* 좁은 화면에서는 표만 가로 스크롤 */
+
+.table {
+  width: 100%;
+  min-width: 640px;
+  border-collapse: collapse;
+  table-layout: fixed;
+  text-align: center;
+  color: var(--doc-text);
+}
+
+.table th,
+.table td {
+  border: 1px solid var(--doc-line);
+  padding: 6px 12px;
+  line-height: 1.5;
+  vertical-align: middle;
+}
+
+.table th {
+  height: 42px;
+  background: var(--doc-bg-soft);
+  font-size: 1.1875rem;                 /* 19px */
+  font-weight: 600;
+}
+
+.table td {
+  height: 42px;
+  background: var(--color-white);
+  font-size: 1.0625rem;                 /* 17px */
+  font-weight: 500;
+}
+
+.table--bp th:first-child { width: 197px; }   /* 구간 칸 197px, 나머지 두 칸은 반씩 */
+.table--even td { height: 87px; }             /* 두 줄 칸 */
+
+/* ----- 팁 박스 ----- */
+.tip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  column-gap: 16px;
+  padding: 12px 28px;
+  border-radius: 10px;
+  background: var(--doc-bg-soft);
+  font-size: 1.1875rem;                 /* 19px */
+  line-height: 1.5;
+  color: var(--doc-text-muted);
+}
+
+.tip__label {
+  display: flex;
+  gap: 2px;
+  padding-top: 1px;
+  font-weight: 700;
+  color: var(--doc-blue);
+  white-space: nowrap;
+}
+
+.tip__label--caution { color: var(--doc-red); }
+
+.tip__text {
+  flex: 1 1 0;
+  min-width: 0;
+  font-weight: 500;
+}
+
+/* 02 하단 링크 박스: 라벨과 링크 모두 회색 */
+.tip--link { align-items: center; }
+.tip--link .tip__label { color: var(--doc-text-muted); }
+.tip--link .tip__text { flex: 0 1 auto; overflow-wrap: anywhere; }
+
+/* ----- 번호 목록 (02, 04) ----- */
+.points { list-style: none; display: flex; flex-direction: column; gap: 28px; }
+
+.points__title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 1.1875rem;                 /* 19px */
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--doc-text);
+}
+
+.points__desc {
+  margin-top: 3px;                      /* 제목 위 ~ 설명 위 32px */
+  padding-left: 37px;
+  font-size: 1rem;                      /* 16px */
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--doc-text-sub);
+}
+
+.num { color: var(--doc-blue); }
+
+/* ----- 02 목록 + 휴대폰 이미지 ----- */
+.mf {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  column-gap: 106px;
+  row-gap: 40px;
+}
+
+.mf .points { min-width: 310px; }  /* 목록 칸 310px, 글자가 길면 그만큼 넓어짐 */
+
+.mf__figure {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  width: 405px;
+  max-width: 100%;
+}
+
+.mf__figure img { width: 100%; height: auto; }
+
+.mf__figure figcaption {
+  font-size: 1rem;                      /* 16px */
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--doc-text-sub);
+}
+
+/* ----- FINAL 체크 목록 ----- */
+.checks {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  font-size: 1.1875rem;                 /* 19px */
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--doc-text);
+}
+
+.checks li { display: flex; gap: 12px; }

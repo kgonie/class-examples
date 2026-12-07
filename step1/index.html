@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>STEP 1 작업 전 읽어주세요 - Responsive Web Design Guide</title>
+
+  <!-- 폰트: Pretendard -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <!-- 공통 스타일(초기화·색·폰트) + 이 페이지 전용 스타일 -->
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="step1.css">
+</head>
+<body>
+
+  <!-- 그리드: 컨테이너 1200px / 좌우 마진 360px(1920 기준) / 거터 24px -->
+  <main class="doc">
+
+    <!-- ================= Hero ================= -->
+    <header class="doc__hero">
+      <h1 class="doc__title">작업 전 읽어주세요</h1>
+      <p class="doc__lead">
+        브레이크포인트(Breakpoint)는 화면 너비에 따라 레이아웃이 전환되는 기준점입니다.<br>
+        브레이크포인트를 먼저 정해야 이후 기획과 디자인 작업을 일관되게 진행할 수 있습니다.
+      </p>
+    </header>
+
+    <!-- ================= 01 ================= -->
+    <section class="sec sec--tight">
+      <div class="sec__head">
+        <h2 class="sec__title">01 실무에서 자주 쓰이는 브레이크포인트 기준 확인</h2>
+        <p class="sec__desc">업계 표준으로 통용되는 3구간의 기준입니다.</p>
+      </div>
+
+      <div class="sec__body">
+        <div class="table-wrap">
+          <table class="table table--bp">
+            <thead>
+              <tr><th>구간</th><th>기준 너비</th><th>대표 디바이스</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>모바일</td><td>~640px 또는 ~576px</td><td>스마트폰</td></tr>
+              <tr><td>태블릿</td><td>768px ~ 1023px</td><td>ipad, 소형 노트북 등</td></tr>
+              <tr><td>PC(데스크톱)</td><td>1024px~</td><td>노트북, 모니터</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">프로젝트 성격에 따라 태블릿 구간을 생략하고 모바일/PC 2구간만 운영하는 경우도 있습니다.</p>
+      </div>
+
+      <aside class="tip">
+        <p class="tip__label"><span aria-hidden="true">💡</span>TIP</p>
+        <p class="tip__text">브레이크포인트는 특정 디바이스 기기 모델에 맞추기보다, <u>콘텐츠가 깨지거나 불편해지는 시점</u>을 기준으로 설정하는 것이<br>원칙입니다.</p>
+      </aside>
+    </section>
+
+    <!-- ================= 02 ================= -->
+    <section class="sec">
+      <div class="sec__head">
+        <h2 class="sec__title">02 모바일 퍼스트 기준으로 레이아웃 구성하기</h2>
+        <p class="sec__desc">
+          모바일 퍼스트(Mobile First)는 모바일 화면을 기준으로 먼저 레이아웃을 설계한 뒤,<br>
+          화면이 넓어질수록(Tablet, Laptop 등) 요소를 추가 또는 확장하는 방식입니다.
+        </p>
+      </div>
+
+      <div class="mf">
+        <ol class="points">
+          <li><p class="points__title"><span class="num">01</span>1열 구조 기본</p><p class="points__desc">모바일은 세로로 쌓는 단일 컬럼 구조로 시작</p></li>
+          <li><p class="points__title"><span class="num">02</span>폰트 크기</p><p class="points__desc">최소 폰트 사이즈는 12px을 권장</p></li>
+          <li><p class="points__title"><span class="num">03</span>마진(Margin)</p><p class="points__desc">좌우 여백은 최소 16px이상 확보</p></li>
+          <li><p class="points__title"><span class="num">04</span>이미지 처리</p><p class="points__desc">가로 스크롤이 생기지 않도록<br>max-width : 100%를 기본 적용</p></li>
+        </ol>
+
+        <figure class="mf__figure">
+          <img src="images/mobile-first-sample.webp" alt="모바일 단일 컬럼 화면 예시 2개" width="405" height="412">
+          <figcaption>*단일 컬럼 구조</figcaption>
+        </figure>
+      </div>
+
+      <aside class="tip tip--link">
+        <p class="tip__label">모바일 퍼스트 반응형 웹 사이트</p>
+        <a class="tip__text" href="https://noblesse.com/?utm_source=chatgpt.com" target="_blank" rel="noopener"><u>https://noblesse.com/?utm_source=chatgpt.com</u></a>
+      </aside>
+    </section>
+
+    <!-- ================= 03 ================= -->
+    <section class="sec sec--tight">
+      <div class="sec__head">
+        <h2 class="sec__title">03 콘텐츠 우선수위 정하기</h2>
+        <p class="sec__desc">
+          모바일 화면은 PC보다 공간이 훨씬 좁습니다. 모든 콘텐츠를 표시할 수 없기 때문에 우선수위를 먼저 정해야 합니다.<br>
+          각 섹션의 콘테츠를 아래 3가지로 분류합니다.
+        </p>
+      </div>
+
+      <div class="sec__body sec__body--21">
+        <div class="table-wrap">
+          <table class="table table--even">
+            <thead>
+              <tr><th>필수 노출</th><th>조건부 노출</th><th>숨김 처리</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>모든 디바이스에서 반드시 표시.<br>ex) 핵심 내용, CTA 등</td>
+                <td>태블릿/PC에서만 표시.<br>ex) 보조 설명, 부가 이미지, 사이드바 등</td>
+                <td>모바일에서 제거 또는 접기(Collapse) 처리.<br>ex) 디자인적 배너, 상세 스펙 표 등</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <aside class="tip">
+          <p class="tip__label tip__label--caution"><span aria-hidden="true">💡</span>Caution</p>
+          <p class="tip__text">모바일에서 콘텐츠를 숨기더라도 검색엔진은 해당 콘텐츠를 인식합니다.<br>때문에 <u>SEO에 중요한 키워드나 본문 텍스트는 숨기지 않는 것이 원칙입니다.</u></p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ================= 04 ================= -->
+    <section class="sec">
+      <div class="sec__head">
+        <h2 class="sec__title">04 디자인 시스템 일관성 유지</h2>
+        <p class="sec__desc">
+          디바이스별로 레이아웃이 바뀌더라도 색상/폰트/간격/아이콘 등 시각적 요소는 일관성을 유지해야 합니다.<br>
+          때문에 디자인 시스템, 스타일 가이드를 프로젝트 초기에 확정하는 것이 좋습니다.
+        </p>
+      </div>
+
+      <ol class="points">
+        <li><p class="points__title"><span class="num">01</span>타이포그래피 스케일</p><p class="points__desc">디바이스별 제목/본문/캡션 등 폰트 크기 기준 표</p></li>
+        <li><p class="points__title"><span class="num">02</span>컬러 스타일 가이드</p><p class="points__desc">브랜드 메인 컬러, 보조, 배경색, 텍스트 컬러 등</p></li>
+        <li><p class="points__title"><span class="num">03</span>그리드 설정</p><p class="points__desc">컬럼 수, 거터 간격, 최대 콘텐츠 너비(max-width)</p></li>
+        <li><p class="points__title"><span class="num">04</span>컴포넌트 규칙</p><p class="points__desc">버튼, 카드, 폼, 내비게이션 등 주요 UI 요소의 반응형 동작 방식</p></li>
+      </ol>
+
+      <p class="note">* 일반적으로 PC에서는 거터 24px, 모바일에서는 16px을 사용합니다.</p>
+    </section>
+
+    <!-- ================= FINAL ================= -->
+    <section class="sec">
+      <div class="sec__head">
+        <p class="sec__flag">* 커리큘럼에서는 진행하지 않습니다</p>
+        <h2 class="sec__title"><span class="sec__final">FINAL</span> 다기기 테스트 및 완료 점검</h2>
+        <p class="sec__desc">
+          개발이 완료된 후 다양한 디바이스와 브라우저에서 반드시 테스트를해야 합니다.<br>
+          디자인 툴이나 개발환경에서 확인한 것과 실제 기기에서 보이는 것이 다른 경우가 자주 발생합니다.
+        </p>
+      </div>
+
+      <ol class="checks">
+        <li><span class="num">01</span>주요 브레이크포인트 전환 시 깨짐 여부</li>
+        <li><span class="num">02</span>가로 스크롤 발생 여부(특히 모바일)</li>
+        <li><span class="num">03</span>버튼, 링크의 터치 영역이 충분한지</li>
+        <li><span class="num">04</span>이미지 비율 유지 및 잘림 여부</li>
+        <li><span class="num">05</span>텍스트 폰트 크기와 가독성 확인</li>
+        <li><span class="num">06</span>내비게이션(햄버거 등) 동작 확인</li>
+        <li><span class="num">07</span>폼(검색 등)의 입력 및 제출 정상 동작 여부</li>
+        <li><span class="num">08</span>주요 브라우저(Chrome, Safari, Edge)호환성 확인</li>
+      </ol>
+    </section>
+
+  </main>
+
+</body>
+</html>
