@@ -30,6 +30,16 @@
   word-break: keep-all;                 /* 한글은 단어 단위로 줄바꿈 */
 }
 
+/* ----- 뒤로 가기 아이콘 (48 × 48) ----- */
+.doc__back {
+  align-self: flex-start;               /* 아이콘 크기만큼만 클릭 영역 */
+}
+
+.doc__back img {
+  width: 48px;
+  height: 48px;
+}
+
 /* ----- Hero ----- */
 .doc__hero { display: flex; flex-direction: column; gap: 13px; }
 
