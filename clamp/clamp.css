@@ -193,7 +193,7 @@
   color: var(--doc-text-body);
 }
 
-/* 견본 글자 '안녕하세요': 실제 크기로 보여 줌 */
+/* 견본 글자 'A': 실제 크기로 보여 줌 */
 .compare { --sim-root: 1rem; }           /* 기본 글자 크기 (버튼을 누르면 JS가 20px·24px로 바꿈) */
 
 .sample {
