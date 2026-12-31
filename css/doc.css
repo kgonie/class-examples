@@ -139,12 +139,12 @@
 .tip {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;                /* 라벨(19px)과 문장(16px)의 글자 밑선을 맞춤 */
+  align-items: flex-start;
   column-gap: 16px;
   padding: 12px 28px;
   border-radius: 10px;
   background: var(--doc-bg-soft);
-  font-size: 1.1875rem;                 /* 19px */
+  font-size: 1rem;                      /* 16px (라벨·문장 모두) */
   line-height: 1.5;
   color: var(--doc-text-muted);
 }
@@ -162,7 +162,6 @@
 .tip__text {
   flex: 1 1 0;
   min-width: 0;
-  font-size: 1rem;                      /* 16px */
   font-weight: 400;                     /* Regular */
 }
 
