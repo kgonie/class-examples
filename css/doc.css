@@ -72,7 +72,7 @@
 }
 
 .sec__desc {
-  font-size: 1.3125rem;                 /* 21px */
+  font-size: 1.125rem;                  /* 18px */
   font-weight: 500;
   line-height: 1.5;
   color: var(--doc-text-body);

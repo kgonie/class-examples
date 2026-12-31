@@ -8,7 +8,7 @@
 /* ----- 제목·설명 변형 ----- */
 .doc__title--bold { font-weight: 700; }
 
-.sec__desc--regular { font-size: 1.125rem; font-weight: 400; }   /* 18px (STEP 1 페이지는 21px 그대로) */
+.sec__desc--regular { font-weight: 400; }
 .sec__desc--regular b { font-weight: 600; }
 .sec__desc > p + p { margin-top: 1.5em; }    /* 문단 사이 빈 줄 한 줄 */
 
