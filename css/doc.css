@@ -139,7 +139,7 @@
 .tip {
   display: flex;
   flex-wrap: wrap;
-  align-items: flex-start;
+  align-items: baseline;                /* 라벨(19px)과 문장(16px)의 글자 밑선을 맞춤 */
   column-gap: 16px;
   padding: 12px 28px;
   border-radius: 10px;
@@ -152,7 +152,6 @@
 .tip__label {
   display: flex;
   gap: 2px;
-  padding-top: 1px;
   font-weight: 700;
   color: var(--doc-blue);
   white-space: nowrap;
@@ -163,7 +162,8 @@
 .tip__text {
   flex: 1 1 0;
   min-width: 0;
-  font-weight: 500;
+  font-size: 1rem;                      /* 16px */
+  font-weight: 400;                     /* Regular */
 }
 
 /* 02 하단 링크 박스: 라벨과 링크 모두 회색 */
