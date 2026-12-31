@@ -1,0 +1,201 @@
+@charset "UTF-8";
+
+/* =========================================================
+   Clamp와 vW 페이지 전용 스타일
+   기본 틀(컨테이너, 제목, 표, 팁 박스)은 ../css/doc.css 를 함께 써요.
+   ========================================================= */
+
+/* ----- 제목·설명 변형 ----- */
+.doc__title--bold { font-weight: 700; }
+
+.sec__desc--regular { font-weight: 400; }
+.sec__desc--regular b { font-weight: 600; }
+.sec__desc > p + p { margin-top: 1.5em; }    /* 문단 사이 빈 줄 한 줄 */
+
+/* 섹션 안의 작은 제목 (선호값은 …) */
+.sec__subtitle {
+  font-size: 1.6875rem;                  /* 27px */
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--doc-text);
+}
+
+/* 01 + 선호값 묶음: 사이 40px */
+.sec-group { display: flex; flex-direction: column; gap: 40px; }
+
+/* 02: 제목 ~ 상자 28px */
+.sec--28 { gap: 28px; }
+
+.stack-20 { display: flex; flex-direction: column; gap: 20px; }
+
+/* ----- 코드 블록 ----- */
+.code {
+  margin: 0;
+  padding: 24px 40px;
+  border-radius: 10px;
+  background: var(--doc-text-strong);
+  color: var(--color-white);
+  font-family: "SFMono-Regular", Menlo, Consolas, "D2Coding", monospace;
+  font-size: 1.375rem;                   /* 22px */
+  line-height: 1.6;
+  white-space: pre;
+  overflow-x: auto;                      /* 좁은 화면에서는 코드만 가로 스크롤 */
+}
+
+.code__comment { color: #a6d189; }
+
+/* ----- 회색 상자 (계산기, 글자 크기 바꿔 보기) ----- */
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 32px 31px 28px 32px;
+  border-radius: 20px;
+  background: var(--doc-bg-soft);
+}
+
+.panel__title {
+  font-size: 1.375rem;                   /* 22px */
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--doc-text);
+}
+
+.panel__desc {
+  font-size: 1.1875rem;                  /* 19px */
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--doc-text-body);
+}
+
+/* ----- 계산기 ----- */
+.calc { display: flex; flex-direction: column; gap: 24px; }
+.calc__result { display: flex; flex-direction: column; gap: 12px; }
+
+/* 막대: 두 칸 너비가 고정 부분 : 늘어나는 부분 비율로 바뀜 (JS가 flex-grow 설정) */
+.bar { display: flex; height: 41px; }
+
+.bar__fixed,
+.bar__grow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1 1 0;
+  min-width: max-content;
+  padding: 6px 12px;
+  font-size: 1.1875rem;                  /* 19px */
+  font-weight: 500;
+  line-height: 1.5;
+  white-space: nowrap;
+  transition: flex-grow 0.2s ease;
+}
+
+.bar__fixed {
+  border-radius: 8px 0 0 8px;
+  background: rgba(49, 116, 202, 0.3);
+  color: var(--doc-text-body);
+}
+
+.bar__grow {
+  border-radius: 0 8px 8px 0;
+  background: var(--doc-blue);
+  color: var(--color-white);
+}
+
+/* 결과 카드 3개 */
+.cards { display: flex; gap: 24px; }
+
+.card {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 109px;
+  padding: 12px;
+  border-radius: 10px;
+  background: var(--color-white);
+  font-weight: 500;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.card dt { font-size: 0.9375rem; color: var(--doc-text-muted); }  /* 15px */
+.card dd { font-size: 1.1875rem; color: var(--doc-text-body); }   /* 19px */
+
+.calc__state {
+  padding-inline: 2px;
+  font-size: 0.9375rem;                  /* 15px */
+  line-height: 1.5;
+  color: var(--doc-text-muted);
+}
+
+/* 화면 폭별 계산표: 4칸 같은 너비, 칸 위아래 12px */
+.table--calc td { height: auto; padding-block: 12px; }
+
+/* ----- 기본 글자 크기 버튼 ----- */
+.root-btns { display: flex; flex-wrap: wrap; gap: 12px; }
+
+.root-btn {
+  min-width: 98px;
+  padding: 8px 12px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  background: var(--color-white);
+  font: inherit;
+  font-size: 1rem;                       /* 16px */
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--doc-text-body);
+  cursor: pointer;
+}
+
+.root-btn[aria-pressed="true"] { border-color: #111; color: #111; }
+.root-btn:focus-visible { outline: 2px solid var(--doc-blue); outline-offset: 2px; }
+
+/* ----- vw만 vs rem+vw 비교 ----- */
+.compare { display: flex; gap: 24px; }
+
+.compare__item {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 20px 24px;
+  border-radius: 10px;
+  background: var(--color-white);
+}
+
+.compare__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9375rem;                  /* 15px */
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--doc-text-muted);
+}
+
+.tag {
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: var(--doc-bg-soft);
+}
+
+.compare__value {
+  font-size: 1.1875rem;                  /* 19px */
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--doc-text-body);
+}
+
+/* ----- 좁은 화면: 카드·비교 상자를 세로로 ----- */
+@media (max-width: 600px) {
+  .cards,
+  .compare { flex-direction: column; }
+  .panel { padding: 24px 20px; }
+}
