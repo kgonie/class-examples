@@ -125,14 +125,18 @@ font-size: clamp(2rem,  1.393rem + 2.59vw,  4.5rem);</code></pre>
           <button type="button" class="root-btn" data-root="24" aria-pressed="false">24px</button>
         </div>
 
-        <div class="compare">
+        <div class="compare" id="compare">
           <div class="compare__item">
             <p class="compare__head"><span class="tag">VW만 사용</span>8.53vw</p>
             <p class="compare__value" id="c-vw">0px</p>
+            <!-- 견본 글자: 진짜 font-size: 8.53vw 로 적용 -->
+            <p class="sample sample--vw">안녕하세요</p>
           </div>
           <div class="compare__item">
             <p class="compare__head"><span class="tag">rem+vw</span>clamp(2rem, 1.393rem + 2.59vw, 4.5rem)</p>
             <p class="compare__value" id="c-rem">0px</p>
+            <!-- 견본 글자: 진짜 clamp(2rem, 1.393rem + 2.59vw, 4.5rem) 로 적용 (rem 자리에 버튼으로 고른 기본 글자 크기가 들어감) -->
+            <p class="sample sample--rem">안녕하세요</p>
           </div>
         </div>
       </div>
@@ -188,6 +192,8 @@ font-size: clamp(2rem,  1.393rem + 2.59vw,  4.5rem);</code></pre>
     document.querySelectorAll('[data-root]').forEach(function (btn) {
       btn.addEventListener('click', function () {
         simRoot = parseFloat(btn.getAttribute('data-root'));
+        // 견본 글자의 rem 자리를 버튼 값으로 바꿈 (16px = 사용자의 실제 기본값 그대로)
+        document.getElementById('compare').style.setProperty('--sim-root', simRoot === 16 ? '1rem' : simRoot + 'px');
         document.querySelectorAll('[data-root]').forEach(function (b) {
           b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
         });
